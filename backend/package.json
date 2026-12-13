@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "description": "IT4409 Fullstack RBAC exercise backend",
-  "main": "server.js",
+  "main": "app.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
     "seed": "node seed.js",
     "test": "node --test tests/*.test.js"
   },
-  "engines": { "node": ">=20.0.0" },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",

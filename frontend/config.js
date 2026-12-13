@@ -1,2 +1,4 @@
-// Change this one value when the backend is hosted elsewhere.
-window.RBAC_API_BASE = window.RBAC_API_BASE || 'http://localhost:3001/api/v1';
+// Set this to the deployed backend URL before publishing the frontend.
+// Example: https://your-rbac-api.vercel.app/api/v1
+// Local development: http://localhost:3001/api/v1
+window.RBAC_API_BASE = "https://it4009backend.vercel.app/api/v1";

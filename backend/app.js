@@ -1,9 +1,13 @@
 const express = require('express');
 const cors = require('cors');
 const { fail, detail } = require('./utils/http');
+const { connectDatabase } = require('./db');
 
 const app = express();
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://127.0.0.1:5500,http://localhost:5500')
+const defaultOrigins = process.env.NODE_ENV === 'production'
+  ? ''
+  : 'http://127.0.0.1:5500,http://localhost:5500';
+const allowedOrigins = (process.env.CORS_ORIGINS ?? defaultOrigins)
   .split(',').map((origin) => origin.trim()).filter(Boolean);
 
 app.disable('x-powered-by');
@@ -16,7 +20,29 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '100kb', strict: true }));
 
+// Liveness endpoint: confirms the Function is running without exposing database details.
 app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
+
+// Readiness endpoint: verifies the API can establish its database connection.
+app.get('/ready', async (req, res, next) => {
+  try {
+    await connectDatabase();
+    return res.status(200).json({ status: 'ready', database: 'connected' });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+// Connect on demand before application API routes. The helper reuses a warm connection.
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDatabase();
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+});
+
 app.use('/api/v1', require('./routes/auth'));
 app.use('/api/v1/users', require('./routes/users'));
 app.use('/api/v1/roles', require('./routes/roles'));

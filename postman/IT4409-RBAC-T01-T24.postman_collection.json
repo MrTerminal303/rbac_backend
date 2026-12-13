@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "6d818b02-1580-4ed1-bc39-88d172cb205b",
+    "_postman_id": "de5bcc2f-0eb4-4662-9848-3e6330d9ff01",
     "name": "IT4409 - Fullstack RBAC - T01 to T24",
     "description": "Required guide tests. Run Setup requests first, then execute T01-T24 in order. Requests target baseUrl/api/v1.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -16,7 +16,16 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/tokens",
+        "url": {
+          "raw": "{{baseUrl}}/auth/tokens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "tokens"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"grantType\": \"password\", \"email\": \"{{adminEmail}}\", \"password\": \"{{adminPassword}}\"}",
@@ -51,7 +60,16 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/tokens",
+        "url": {
+          "raw": "{{baseUrl}}/auth/tokens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "tokens"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"grantType\": \"password\", \"email\": \"{{managerEmail}}\", \"password\": \"{{managerPassword}}\"}",
@@ -86,7 +104,16 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/tokens",
+        "url": {
+          "raw": "{{baseUrl}}/auth/tokens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "tokens"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"grantType\": \"password\", \"email\": \"{{auditorEmail}}\", \"password\": \"{{auditorPassword}}\"}",
@@ -121,7 +148,16 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/tokens",
+        "url": {
+          "raw": "{{baseUrl}}/auth/tokens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "tokens"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"grantType\": \"password\", \"email\": \"{{memberEmail}}\", \"password\": \"{{memberPassword}}\"}",
@@ -156,7 +192,15 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/roles?limit=100&sort=code"
+        "url": {
+          "raw": "{{baseUrl}}/roles?limit=100&sort=code",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "roles?limit=100&sort=code"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -183,7 +227,15 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users?limit=100&sort=email"
+        "url": {
+          "raw": "{{baseUrl}}/users?limit=100&sort=email",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users?limit=100&sort=email"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -206,7 +258,15 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/users"
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -231,7 +291,15 @@
             "value": "Bearer {{memberToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users"
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -256,7 +324,15 @@
             "value": "Bearer {{auditorToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users?page=2&limit=3&sort=fullName"
+        "url": {
+          "raw": "{{baseUrl}}/users?page=2&limit=3&sort=fullName",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users?page=2&limit=3&sort=fullName"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -281,7 +357,15 @@
             "value": "Bearer {{auditorToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users?q=manager&status=active"
+        "url": {
+          "raw": "{{baseUrl}}/users?q=manager&status=active",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users?q=manager&status=active"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -306,7 +390,15 @@
             "value": "Bearer {{auditorToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users?limit=500"
+        "url": {
+          "raw": "{{baseUrl}}/users?limit=500",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users?limit=500"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -335,7 +427,15 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users",
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"email\": \"{{createdEmail}}\", \"fullName\": \"Postman Created User\", \"phone\": \"+84912345678\", \"password\": \"Strong@2026\"}",
@@ -383,7 +483,15 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users",
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"email\":\"{{createdEmail}}\",\"fullName\":\"Duplicate Postman User\",\"password\":\"Strong@2026\"}",
@@ -421,7 +529,15 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users",
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"email\":\"weak-{{createdUserId}}@example.test\",\"fullName\":\"Weak Password\",\"password\":\"123\"}",
@@ -459,7 +575,15 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users",
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"email\":\"escalation-{{createdUserId}}@example.test\",\"fullName\":\"Escalation Attempt\",\"password\":\"Strong@2026\",\"roleIds\":[\"{{super_adminRoleId}}\"]}",
@@ -497,7 +621,16 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{createdUserId}}",
+        "url": {
+          "raw": "{{baseUrl}}/users/{{createdUserId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{createdUserId}}"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"phone\":\"+84911222333\"}",
@@ -535,7 +668,16 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{createdUserId}}",
+        "url": {
+          "raw": "{{baseUrl}}/users/{{createdUserId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{createdUserId}}"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"roles\":[]}",
@@ -573,7 +715,16 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{managerUserId}}",
+        "url": {
+          "raw": "{{baseUrl}}/users/{{managerUserId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{managerUserId}}"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"status\":\"locked\"}",
@@ -607,7 +758,18 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{createdUserId}}/roles/{{auditorRoleId}}"
+        "url": {
+          "raw": "{{baseUrl}}/users/{{createdUserId}}/roles/{{auditorRoleId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{createdUserId}}",
+            "roles",
+            "{{auditorRoleId}}"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -633,7 +795,18 @@
             "value": "Bearer {{managerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{createdUserId}}/roles/{{super_adminRoleId}}"
+        "url": {
+          "raw": "{{baseUrl}}/users/{{createdUserId}}/roles/{{super_adminRoleId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{createdUserId}}",
+            "roles",
+            "{{super_adminRoleId}}"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -658,7 +831,18 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{managerUserId}}/roles/{{user_managerRoleId}}"
+        "url": {
+          "raw": "{{baseUrl}}/users/{{managerUserId}}/roles/{{user_managerRoleId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{managerUserId}}",
+            "roles",
+            "{{user_managerRoleId}}"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -684,7 +868,16 @@
             "value": "Bearer {{memberToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{createdUserId}}"
+        "url": {
+          "raw": "{{baseUrl}}/users/{{createdUserId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{createdUserId}}"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -709,7 +902,16 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/{{createdUserId}}"
+        "url": {
+          "raw": "{{baseUrl}}/users/{{createdUserId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{createdUserId}}"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -737,7 +939,16 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users/abc"
+        "url": {
+          "raw": "{{baseUrl}}/users/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "abc"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -766,7 +977,15 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/roles",
+        "url": {
+          "raw": "{{baseUrl}}/roles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "roles"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"code\":\"auditor\",\"name\":\"Duplicate Auditor\",\"permissions\":[]}",
@@ -804,7 +1023,17 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/roles/{{memberRoleId}}/permissions",
+        "url": {
+          "raw": "{{baseUrl}}/roles/{{memberRoleId}}/permissions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "roles",
+            "{{memberRoleId}}",
+            "permissions"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"permissions\":[\"users:read\"]}",
@@ -838,7 +1067,16 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/roles/{{support_viewerRoleId}}"
+        "url": {
+          "raw": "{{baseUrl}}/roles/{{support_viewerRoleId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "roles",
+            "{{support_viewerRoleId}}"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -867,7 +1105,17 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/roles/{{support_viewerRoleId}}/permissions",
+        "url": {
+          "raw": "{{baseUrl}}/roles/{{support_viewerRoleId}}/permissions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "roles",
+            "{{support_viewerRoleId}}",
+            "permissions"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"permissions\":[\"users:fly\"]}",
@@ -905,7 +1153,15 @@
             "value": "admin"
           }
         ],
-        "url": "{{baseUrl}}/users"
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
       },
       "response": [],
       "event": [
@@ -934,7 +1190,15 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": "{{baseUrl}}/users",
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
         "body": {
           "mode": "raw",
           "raw": "{\"email\":",

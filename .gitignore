@@ -1,6 +1,23 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and Vercel local metadata
+**/node_modules/
+**/.vercel/
+.vercel/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+/deployment
 /report
-/docs
 /scripts
-.github
+/docs
 MANIFEST.txt
 README.md

@@ -35,20 +35,45 @@ const ROLE_DEFINITIONS = [
     permissions: ['users:read', 'roles:read'] },
 ];
 
-const accountDefinitions = () => [
-  { role: 'super-admin', email: process.env.SEED_ADMIN_EMAIL || 'gv.admin@localhost.test',
-    password: process.env.SEED_ADMIN_PASSWORD || 'Admin@2026', name: process.env.SEED_FULL_NAME || 'Sinh viên Demo' },
-  { role: 'user-manager', email: process.env.SEED_MANAGER_EMAIL || 'gv.manager@localhost.test',
-    password: process.env.SEED_MANAGER_PASSWORD || 'Manager@2026', name: process.env.SEED_MANAGER_NAME || 'Giảng viên Quản lý' },
-  { role: 'auditor', email: process.env.SEED_AUDITOR_EMAIL || 'gv.auditor@localhost.test',
-    password: process.env.SEED_AUDITOR_PASSWORD || 'Auditor@2026', name: process.env.SEED_AUDITOR_NAME || 'Giảng viên Kiểm toán' },
-  { role: 'member', email: process.env.SEED_MEMBER_EMAIL || 'gv.member@localhost.test',
-    password: process.env.SEED_MEMBER_PASSWORD || 'Member@2026', name: process.env.SEED_MEMBER_NAME || 'Giảng viên Thành viên' },
-  { role: 'support-viewer', email: process.env.SEED_CUSTOM_EMAIL || 'support.viewer@localhost.test',
-    password: process.env.SEED_CUSTOM_PASSWORD || 'Support@2026', name: 'Người dùng vai trò tùy chỉnh' },
-];
+const PASSWORD_RE = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+function requiredSeedValue(name) {
+  const value = process.env[name];
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`${name} is required before running the seed script.`);
+  }
+  return value.trim();
+}
+
+const accountDefinitions = () => {
+  const accounts = [
+    { role: 'super-admin', email: requiredSeedValue('SEED_ADMIN_EMAIL'),
+      password: requiredSeedValue('SEED_ADMIN_PASSWORD'), name: requiredSeedValue('SEED_FULL_NAME') },
+    { role: 'user-manager', email: requiredSeedValue('SEED_MANAGER_EMAIL'),
+      password: requiredSeedValue('SEED_MANAGER_PASSWORD'), name: requiredSeedValue('SEED_MANAGER_NAME') },
+    { role: 'auditor', email: requiredSeedValue('SEED_AUDITOR_EMAIL'),
+      password: requiredSeedValue('SEED_AUDITOR_PASSWORD'), name: requiredSeedValue('SEED_AUDITOR_NAME') },
+    { role: 'member', email: requiredSeedValue('SEED_MEMBER_EMAIL'),
+      password: requiredSeedValue('SEED_MEMBER_PASSWORD'), name: requiredSeedValue('SEED_MEMBER_NAME') },
+    { role: 'support-viewer', email: requiredSeedValue('SEED_CUSTOM_EMAIL'),
+      password: requiredSeedValue('SEED_CUSTOM_PASSWORD'), name: requiredSeedValue('SEED_CUSTOM_NAME') },
+  ];
+
+  const emails = accounts.map((account) => account.email.toLowerCase());
+  if (new Set(emails).size !== emails.length) {
+    throw new Error('Each SEED_* account must use a different email address.');
+  }
+  for (const account of accounts) {
+    if (!PASSWORD_RE.test(account.password)) {
+      throw new Error(`Password for ${account.role} must be at least 8 characters and contain uppercase, number, and special character.`);
+    }
+  }
+  return accounts;
+};
 
 async function seed() {
+  // Validate every credential before making any database changes.
+  const accounts = accountDefinitions();
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required.');
   await mongoose.connect(process.env.MONGODB_URI);
   await Promise.all([Permission.init(), Role.init(), User.init()]);
@@ -66,7 +91,7 @@ async function seed() {
     roleMap.set(definition.code, role);
   }
 
-  for (const account of accountDefinitions()) {
+  for (const account of accounts) {
     const email = account.email.trim().toLowerCase();
     let user = await User.findOne({ email });
     if (!user) {
@@ -84,7 +109,7 @@ async function seed() {
     }
   }
 
-  console.log(`Seeded ${PERMISSIONS.length} permissions, ${ROLE_DEFINITIONS.length} roles and ${accountDefinitions().length} demo accounts.`);
+  console.log(`Seeded ${PERMISSIONS.length} permissions, ${ROLE_DEFINITIONS.length} roles and ${accounts.length} seed accounts.`);
   console.log('Seed is non-destructive: existing users and unrelated data are preserved.');
   await mongoose.disconnect();
 }
